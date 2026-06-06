@@ -2,15 +2,20 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
+#pragma comment(lib, "ws2_32.lib")
+#define sleep(x) Sleep(1000 * (x))
+#else
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#endif
+
 #include <time.h>
 #include <pthread.h> // Zakładam że masz pthreads-win32 dla Windows
-
-#pragma comment(lib, "ws2_32.lib")
-
-#define sleep(x) Sleep(1000 * (x))
 #ifndef MSG_NOSIGNAL
 #define MSG_NOSIGNAL 0
 #endif
